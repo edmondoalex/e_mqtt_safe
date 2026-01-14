@@ -1,0 +1,87 @@
+<devicedata>
+  <copyright>Copyright 2026 e-mqtt. All rights reserved.</copyright>
+  <manufacturer>e-mqtt</manufacturer>
+  <model>e_mqtt_contact</model>
+  <creator>e-mqtt</creator>
+  <created>1/14/2026 10:00 AM</created>
+  <modified>1/14/2026 10:00 AM</modified>
+
+  <name>e_mqtt_contact</name>
+
+  <!-- IMPORTANT: niente "www/", come felma_nod -->
+  <small image_source="c4z">icons/device_sm.png</small>
+  <large image_source="c4z">icons/device_lg.png</large>
+
+  <control>lua_gen</control>
+  <driver>DriverWorks</driver>
+  <controlmethod>ip</controlmethod>
+
+  <proxies qty="1">
+    <proxy name="CONTACT">CONTACT_SENSOR</proxy>
+  </proxies>
+
+  <config>
+    <script encryption="0" file="driver.lua" jit="0" />
+
+    <properties>
+      <property>
+        <name>Broker Address</name>
+        <type>STRING</type>
+        <default>127.0.0.1</default>
+        <readonly>false</readonly>
+      </property>
+
+      <property>
+        <name>Broker Port</name>
+        <type>STRING</type>
+        <default>1883</default>
+        <readonly>false</readonly>
+      </property>
+
+      <!-- per evitare bug/NULL: default sempre valorizzato -->
+      <property>
+        <name>Topic</name>
+        <type>STRING</type>
+        <default>test/topic</default>
+        <readonly>false</readonly>
+      </property>
+
+      <property>
+        <name>True Values</name>
+        <type>STRING</type>
+        <default>OPEN,true,1,ON</default>
+        <readonly>false</readonly>
+      </property>
+
+      <property>
+        <name>False Values</name>
+        <type>STRING</type>
+        <default>CLOSED,false,0,OFF</default>
+        <readonly>false</readonly>
+      </property>
+
+      <property>
+        <name>Debug</name>
+        <type>STRING</type>
+        <default>No</default>
+        <readonly>false</readonly>
+      </property>
+
+      <!-- proprietà di “stato” in sola lettura (come felma_nod) -->
+      <property>
+        <name>Last Payload</name>
+        <type>STRING</type>
+        <default>---</default>
+        <readonly>true</readonly>
+      </property>
+    </properties>
+  </config>
+
+  <connections>
+    <connection>
+    </connection>
+  </connections>
+
+  <capabilities />
+  <version>000026</version>
+</devicedata>
